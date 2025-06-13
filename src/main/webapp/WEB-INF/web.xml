@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>图书管理系统</display-name>
+    <description>基于JSP+Servlet的图书管理系统</description>
+
+    <!-- 应用启动监听器 -->
+    <listener>
+        <listener-class>com.anylostguducat.librarymanagementsystem.listener.ApplicationStartupListener</listener-class>
+    </listener>
+
+    <!-- 默认首页配置 -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Session配置 -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>
+        </cookie-config>
+    </session-config>
+
+    <!-- Servlet配置 -->
+    <servlet>
+        <servlet-name>AuthController</servlet-name>
+        <servlet-class>com.anylostguducat.librarymanagementsystem.controller.AuthController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AuthController</servlet-name>
+        <url-pattern>/auth/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>MainController</servlet-name>
+        <servlet-class>com.anylostguducat.librarymanagementsystem.controller.MainController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MainController</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MainController</servlet-name>
+        <url-pattern>/home</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MainController</servlet-name>
+        <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <!-- 用户管理控制器 -->
+    <servlet>
+        <servlet-name>UserManagementController</servlet-name>
+        <servlet-class>com.anylostguducat.librarymanagementsystem.controller.UserManagementController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserManagementController</servlet-name>
+        <url-pattern>/admin/users/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- 图书管理控制器 -->
+    <servlet>
+        <servlet-name>BookManagementController</servlet-name>
+        <servlet-class>com.anylostguducat.librarymanagementsystem.controller.BookManagementController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookManagementController</servlet-name>
+        <url-pattern>/admin/books/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- 借阅管理控制器 -->
+    <servlet>
+        <servlet-name>BorrowManagementController</servlet-name>
+        <servlet-class>com.anylostguducat.librarymanagementsystem.controller.BorrowManagementController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BorrowManagementController</servlet-name>
+        <url-pattern>/admin/borrows/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- 图书搜索控制器 -->
+    <servlet>
+        <servlet-name>BookSearchController</servlet-name>
+        <servlet-class>com.anylostguducat.librarymanagementsystem.controller.BookSearchController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookSearchController</servlet-name>
+        <url-pattern>/books/search/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- 学生借阅控制器 -->
+    <servlet>
+        <servlet-name>StudentBorrowController</servlet-name>
+        <servlet-class>com.anylostguducat.librarymanagementsystem.controller.StudentBorrowController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StudentBorrowController</servlet-name>
+        <url-pattern>/student/borrows/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- 购书申请控制器 -->
+    <servlet>
+        <servlet-name>BookPurchaseRequestController</servlet-name>
+        <servlet-class>com.anylostguducat.librarymanagementsystem.controller.BookPurchaseRequestController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookPurchaseRequestController</servlet-name>
+        <url-pattern>/book-requests/*</url-pattern>
+    </servlet-mapping>
+    <!-- 字符编码过滤器 -->
+    <filter>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <filter-class>com.anylostguducat.librarymanagementsystem.filter.CharacterEncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- "记住我"功能过滤器 -->
+    <filter>
+        <filter-name>RememberMeFilter</filter-name>
+        <filter-class>com.anylostguducat.librarymanagementsystem.filter.RememberMeFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>RememberMeFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 错误页面配置 -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+
+</web-app>
